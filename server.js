@@ -302,7 +302,7 @@ app.put('/api/developer/sessions', requireDeveloper, async (req, res) => {
     let parserApi = { configured: Boolean(process.env.MULTIPLEX_PARSER_API_URL && process.env.MULTIPLEX_PARSER_API_TOKEN), synced: false };
     if (parserApi.configured) {
       try {
-        const base = process.env.MULTIPLEX_PARSER_API_URL.replace(/\\/$/, '');
+        const base = process.env.MULTIPLEX_PARSER_API_URL.replace(/\/+$/, '');
         const response = await fetch(base + '/admin/config', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.MULTIPLEX_PARSER_API_TOKEN },
@@ -326,7 +326,7 @@ app.post('/api/developer/sessions/run', requireDeveloper, async (req, res) => {
     if (!process.env.MULTIPLEX_PARSER_API_URL || !process.env.MULTIPLEX_PARSER_API_TOKEN) {
       throw Object.assign(new Error('Спочатку налаштуйте MULTIPLEX_PARSER_API_URL та MULTIPLEX_PARSER_API_TOKEN у Northflank ADMIN.'), { status: 503 });
     }
-    const base = process.env.MULTIPLEX_PARSER_API_URL.replace(/\\/$/, '');
+    const base = process.env.MULTIPLEX_PARSER_API_URL.replace(/\/+$/, '');
     const response = await fetch(base + '/admin/jobs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.MULTIPLEX_PARSER_API_TOKEN },
