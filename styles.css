@@ -258,3 +258,127 @@ body.developer-locked .shell{filter:blur(5px);pointer-events:none;user-select:no
 .integration-help p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:1000px){.session-cinema-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.session-global-grid{grid-template-columns:1fr 1fr}.session-cinema-grid{grid-template-columns:1fr}.session-time-row{flex-wrap:wrap}}
+
+
+/* MultiStaff Sessions page polish */
+#workspace .session-settings-panel {
+  gap: 22px;
+  padding: 22px;
+  background: linear-gradient(145deg, #191b21, #16181e);
+}
+#workspace .session-settings-panel .workspace-head {
+  margin-bottom: 2px;
+  align-items: flex-start;
+}
+#workspace .session-settings-panel .workspace-head h2 {
+  font-size: 18px;
+  letter-spacing: -.35px;
+}
+#workspace .session-settings-panel .workspace-head .pill {
+  border: 1px solid #51d6a14a;
+  padding: 6px 10px;
+}
+.sessions-settings-form { gap: 18px; }
+.session-global-grid {
+  grid-template-columns: minmax(230px, .9fr) minmax(260px, 1.1fr);
+  gap: 13px 24px;
+  padding: 20px;
+  background: #14161b;
+}
+.session-global-grid > label { line-height: 1.45; }
+.session-global-grid > label:first-child > span:first-child {
+  color: #f1f1f5;
+  font-weight: 600;
+}
+.session-global-grid .muted { font-size: 11px; }
+.session-time-row { min-width: 0; }
+.session-time-row input,
+.session-time-row select,
+.session-cinema-card input {
+  min-height: 40px;
+  padding: 10px 12px;
+  border-color: #343741;
+  background: #111318;
+  transition: border-color .16s, box-shadow .16s, background .16s;
+}
+.session-time-row input:focus,
+.session-time-row select:focus,
+.session-cinema-card input:focus {
+  outline: none;
+  border-color: #ed3b48;
+  box-shadow: 0 0 0 3px #ed3b481c;
+}
+.session-cinemas-title { margin: 4px 0 -3px; }
+.session-cinemas-title h3 { font-size: 14px; letter-spacing: -.2px; }
+.session-cinema-grid { gap: 14px; }
+.session-cinema-card {
+  padding: 17px;
+  background: linear-gradient(145deg, #1b1d23, #17191f);
+  transition: border-color .16s, transform .16s;
+}
+.session-cinema-card:hover { border-color: #41444f; }
+.session-cinema-card:has([data-session-enabled]:not(:checked)) {
+  background: #15171c;
+  border-style: dashed;
+}
+.session-cinema-head { margin-bottom: 18px; }
+.session-cinema-head b { font-size: 13px; letter-spacing: -.1px; }
+.session-cinema-card .field-label { margin-bottom: 9px; font-weight: 600; }
+.session-sheet-id {
+  min-height: 62px;
+  background: #111318;
+  border-color: #30323b;
+}
+.session-sheet-id code { line-height: 1.55; }
+.sessions-settings-form .form-actions {
+  gap: 10px;
+  padding-top: 2px;
+}
+.sessions-settings-form .form-actions button {
+  min-height: 40px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: filter .15s, border-color .15s, transform .15s;
+}
+.sessions-settings-form .form-actions .primary {
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: #fff;
+}
+.sessions-settings-form .form-actions .secondary {
+  background: #202229;
+  border: 1px solid #393b45;
+  color: #e5e5eb;
+}
+.sessions-settings-form .form-actions button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.sessions-settings-form .form-actions button:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+#sessionsSaveStatus { flex: 1 1 240px; min-width: 180px; }
+.integration-help {
+  padding: 16px 18px;
+  background: #15171d;
+  border-color: #30323b;
+}
+.integration-help b { color: #e8e8ee; }
+.integration-help p { line-height: 1.65; }
+@media(max-width:1000px) {
+  .session-cinema-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width:700px) {
+  #workspace .session-settings-panel { padding: 16px; }
+  .session-global-grid { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
+  .session-global-grid > label:not(:first-child) { margin-top: 7px; }
+  .session-cinema-grid { grid-template-columns: 1fr; }
+  .sessions-settings-form .form-actions { align-items: stretch; flex-direction: column; }
+  .sessions-settings-form .form-actions button { width: 100%; }
+  #sessionsSaveStatus { min-width: 0; }
+}
