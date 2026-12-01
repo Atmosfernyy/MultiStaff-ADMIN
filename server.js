@@ -280,7 +280,8 @@ app.put('/api/developer/sessions', requireDeveloper, async (req, res) => {
   try {
     const body = req.body || {};
     const parser = body.parser || {};
-    const weekday = parser.weekday === 'tuesday' ? 'tuesday' : null;
+    const allowedWeekdays = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+    const weekday = allowedWeekdays.includes(parser.weekday) ? parser.weekday : null;
     const endDay = parser.endDay === 'wednesday' ? 'wednesday' : null;
     const timePattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
     if (!weekday || !endDay || !timePattern.test(String(parser.startTime || '')) || !timePattern.test(String(parser.endTime || ''))) {
