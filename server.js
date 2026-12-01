@@ -345,7 +345,7 @@ app.get('/api/developer/sessions/status', requireDeveloper, async (_req, res) =>
     if (!process.env.MULTIPLEX_PARSER_API_URL || !process.env.MULTIPLEX_PARSER_API_TOKEN) {
       throw Object.assign(new Error('Parser API не налаштований у Northflank ADMIN.'), { status: 503 });
     }
-    const base = process.env.MULTIPLEX_PARSER_API_URL.replace(/\\/+$/, '');
+    const base = process.env.MULTIPLEX_PARSER_API_URL.replace(/\/+$/, '');
     const response = await fetch(base + '/admin/jobs', {
       headers: { Authorization: 'Bearer ' + process.env.MULTIPLEX_PARSER_API_TOKEN }
     });
