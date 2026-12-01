@@ -250,9 +250,9 @@ app.put('/api/developer/features/:cinema/:feature', requireDeveloper, async (req
 const MULTIPLEX_DEFAULT_CONFIG = {
   parser: { enabled: true, weekday: 'tuesday', startTime: '00:00', endDay: 'wednesday', endTime: '08:00', requestDelayMs: 1500, retryCount: 2 },
   cinemas: {
-    atmosfera: { enabled: true, spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/1tuCtrz3PaKbch02XLG-10W6Ob4AwdJjpW0PjH5hCOpo/edit', spreadsheetId: '1tuCtrz3PaKbch02XLG-10W6Ob4AwdJjpW0PjH5hCOpo' },
-    karavan: { enabled: true, spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/1MW0m-soyVUkz7CKKQ-9PQkSFnwpARIS0zSdpwxPImJ0/edit', spreadsheetId: '1MW0m-soyVUkz7CKKQ-9PQkSFnwpARIS0zSdpwxPImJ0' },
-    retroville: { enabled: false, spreadsheetUrl: '', spreadsheetId: '' }
+    atmosfera: { enabled: true, spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/1tuCtrz3PaKbch02XLG-10W6Ob4AwdJjpW0PjH5hCOpo/edit', spreadsheetId: '1tuCtrz3PaKbch02XLG-10W6Ob4AwdJjpW0PjH5hCOpo', cinemaUrl: 'https://multiplex.ua/cinema/kyiv/atmosphera' },
+    karavan: { enabled: true, spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/1MW0m-soyVUkz7CKKQ-9PQkSFnwpARIS0zSdpwxPImJ0/edit', spreadsheetId: '1MW0m-soyVUkz7CKKQ-9PQkSFnwpARIS0zSdpwxPImJ0', cinemaUrl: 'https://multiplex.ua/cinema/kyiv/karavan' },
+    retroville: { enabled: false, spreadsheetUrl: '', spreadsheetId: '', cinemaUrl: '' }
   }
 };
 function parseSpreadsheetReference(value) {
@@ -270,7 +270,7 @@ app.get('/api/developer/sessions', requireDeveloper, async (_req, res) => {
     const stored = snap.exists ? (snap.data() || {}) : {};
     const config = {
       parser: { ...MULTIPLEX_DEFAULT_CONFIG.parser, ...(stored.parser || {}) },
-      cinemas: { ...MULTIPLEX_DEFAULT_CONFIG.cinemas, ...(stored.cinemas || {}) }
+      cinemas: Object.fromEntries(Object.keys(MULTIPLEX_DEFAULT_CONFIG.cinemas).map(key => [key, { ...MULTIPLEX_DEFAULT_CONFIG.cinemas[key], ...((stored.cinemas || {})[key] || {}) }]))
     };
     res.set('Cache-Control', 'no-store');
     res.json({ ok: true, configured: snap.exists, config });
@@ -296,7 +296,13 @@ app.put('/api/developer/sessions', requireDeveloper, async (req, res) => {
     for (const key of ['atmosfera','karavan','retroville']) {
       const input = body.cinemas?.[key] || {};
       const parsed = parseSpreadsheetReference(input.spreadsheetUrl || '');
-      cinemas[key] = { enabled: input.enabled === true && Boolean(parsed.id), spreadsheetUrl: parsed.url, spreadsheetId: parsed.id };
+      const cinemaUrl = String(input.cinemaUrl || MULTIPLEX_DEFAULT_CONFIG.cinemas[key].cinemaUrl || '').trim();
+      if (cinemaUrl) {
+        let parsedCinemaUrl;
+        try { parsedCinemaUrl = new URL(cinemaUrl); } catch { throw Object.assign(new Error('Вкажіть коректне посилання на сторінку кінотеатру Multiplex.'), { status: 400 }); }
+        if (parsedCinemaUrl.protocol !== 'https:' || parsedCinemaUrl.hostname !== 'multiplex.ua' || !parsedCinemaUrl.pathname.startsWith('/cinema/')) throw Object.assign(new Error('Посилання кінотеатру має вести на https://multiplex.ua/cinema/...'), { status: 400 });
+      }
+      cinemas[key] = { enabled: input.enabled === true && Boolean(parsed.id), spreadsheetUrl: parsed.url, spreadsheetId: parsed.id, cinemaUrl };
     }
     const ref = getFirestore('atmosfera').collection('Cinema').doc('atmosfera').collection('BotConfig').doc('multiplexParser');
     await ref.set({ parser: parserConfig, cinemas, updatedAt: admin.firestore.FieldValue.serverTimestamp(), updatedBy: req.session.developerName || 'Developer' }, { merge: true });
