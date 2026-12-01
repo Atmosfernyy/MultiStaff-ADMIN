@@ -382,3 +382,14 @@ body.developer-locked .shell{filter:blur(5px);pointer-events:none;user-select:no
   .sessions-settings-form .form-actions button { width: 100%; }
   #sessionsSaveStatus { min-width: 0; }
 }
+
+/* Live Multiplex collection progress */
+.session-progress-panel{display:grid;gap:13px;padding:17px;border:1px solid var(--border);border-radius:12px;background:#121419}
+.session-progress-head,.session-job-top,.session-job-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.session-progress-head>div{display:grid;gap:4px}.session-progress-head b{font-size:13px}.session-progress-head small,.session-job-bottom small{font-size:10px;color:var(--muted)}
+.session-progress-overall{font-size:11px;color:#75ddb0}
+.session-overall-track,.session-job-track{height:7px;overflow:hidden;border-radius:99px;background:#2a2d35}
+.session-overall-track>span,.session-job-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c92f3d,#f15b67);transition:width .35s ease}
+.session-jobs-list{display:grid;gap:9px}.session-job-row{display:grid;gap:7px;padding:12px;border:1px solid #30333c;border-radius:9px;background:#191b21}
+.session-job-top b{font-size:11px}.session-job-top span{font-size:10px;color:#e7c47a}.session-job-row.is-done .session-job-top span{color:#75ddb0}.session-job-row.is-failed .session-job-top span{color:#ff858d}.session-job-row.is-done .session-job-track>span{background:#35b985}.session-job-row.is-failed .session-job-track>span{background:#d94b56}
+.session-job-bottom{font-size:10px}.session-job-row p{margin:0;color:#aeb1bc;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
