@@ -282,7 +282,7 @@ app.put('/api/developer/sessions', requireDeveloper, async (req, res) => {
     const parser = body.parser || {};
     const allowedWeekdays = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
     const weekday = allowedWeekdays.includes(parser.weekday) ? parser.weekday : null;
-    const endDay = parser.endDay === 'wednesday' ? 'wednesday' : null;
+    const endDay = allowedWeekdays.includes(parser.endDay) ? parser.endDay : null;
     const timePattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
     if (!weekday || !endDay || !timePattern.test(String(parser.startTime || '')) || !timePattern.test(String(parser.endTime || ''))) {
       throw Object.assign(new Error('Перевірте день та час запуску і завершення збору.'), { status: 400 });
